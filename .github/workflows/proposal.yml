@@ -73,7 +73,7 @@ jobs:
       - name: ngspice, pdftotext
         if: steps.read.outputs.claude == 'true'
         run: sudo apt-get update && sudo apt-get install -y ngspice poppler-utils
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: steps.read.outputs.claude == 'true'
       - name: Python environment
         if: steps.read.outputs.claude == 'true'
@@ -117,7 +117,7 @@ jobs:
             *) if [ "${{ steps.read.outputs.mode }}" = accept ]; then prepare rules/proposals; prepare features/proposals; fi
                git checkout -q --detach origin/main ;;
           esac
-      - uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         id: claude
         if: steps.read.outputs.claude == 'true'
         with:
